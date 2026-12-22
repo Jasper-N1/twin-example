@@ -1,0 +1,1 @@
+import{H as e}from"./client-kPsb23J3.js";function t(){let t=e(n);return t!=null&&t.role!==`patient`}function n(e){return e.user}function r(){return e(i)===`patient`}function i(e){return e.user?.role}export{r as n,t};

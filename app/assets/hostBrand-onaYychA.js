@@ -1,0 +1,1 @@
+var e=new Set([`n1.care`,`app.n1.care`,`staging.n1.care`,`localhost`,`127.0.0.1`,`0.0.0.0`,`::1`,`[::1]`]),t=[`.workers.dev`,`.pages.dev`];function n(e){return(e||``).trim().toLowerCase().replace(/\.+$/,``)}function r(r){let i=n(r);return!i||e.has(i)?!1:!t.some(e=>i.endsWith(e))}export{r as t};

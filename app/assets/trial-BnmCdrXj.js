@@ -1,0 +1,1 @@
+function e(e,t){if(!e?.plan?.is_lifetime_cap)return!1;let n=e.remaining[t];return n!=null&&n<=0}export{e as t};

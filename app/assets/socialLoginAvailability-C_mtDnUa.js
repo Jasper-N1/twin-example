@@ -1,0 +1,1 @@
+import{t as e}from"./hostBrand-onaYychA.js";function t(t){return!e(t)}export{t};

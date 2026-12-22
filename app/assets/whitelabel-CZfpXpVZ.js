@@ -1,0 +1,2 @@
+var e={"WhitelabelUnderDevelopmentPage.backToSignIn":`サインインに戻る`,"WhitelabelUnderDevelopmentPage.comingSoon":`近日公開`,"WhitelabelUnderDevelopmentPage.thisPageIsUnderDevelopment":`このページは開発中です`,"WhitelabelUnderDevelopmentPage.whiteLabeledLabAccountsArenT":`ホワイトラベル版の検査機関アカウントはまだご利用いただけません。現在準備を進めています。
+          それまでは、サインインするか通常のアカウントを作成してください。`};export{e as default};

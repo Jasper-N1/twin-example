@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex, nofollow, noarchive">
+    <meta charset="UTF-8" />
+    <!-- Keeps app URLs (a password-reset link carries a recovery code in its
+         query string) out of the Referer sent to cross-origin recipients such
+         as Google Fonts. Declared here as well as
+         at the edge (worker.ts) so it holds under any hosting, and first in
+         <head> so it applies to every subresource below it. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="n1.care helps clinicians upload medical records, extract structured data, and generate AI-powered health reports for their patients." />
+    <meta name="theme-color" content="#008FCB" />
+    <meta property="og:title" content="n1.care — AI-Powered Clinical Health Intelligence" />
+    <meta property="og:description" content="Turn medical records into structured, actionable health intelligence with AI-powered reports built for clinicians." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="n1.care" />
+    <meta property="og:url" content="https://app.n1.care/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="n1.care — AI-Powered Clinical Health Intelligence" />
+    <meta name="twitter:description" content="Turn medical records into structured, actionable health intelligence with AI-powered reports built for clinicians." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.clickterm.com; font-src 'self' https://fonts.gstatic.com https://cdn.clickterm.com; connect-src 'self' blob: data: https://*.n1.care https://api.clickterm.com https://cdn.clickterm.com wss://*.n1.care https://api.stripe.com https://r.stripe.com https://cdn.jsdelivr.net https://cloudflareinsights.com https://n1-prod-user-data.s3.amazonaws.com https://n1-prod-user-data.s3.us-east-2.amazonaws.com https://n1-prod-user-data-eu.s3.eu-central-1.amazonaws.com https://n1-prod-user-data-uk.s3.eu-west-2.amazonaws.com https://n1-prod-user-data-sg.s3.ap-southeast-1.amazonaws.com https://n1-prod-user-data-in.s3.ap-south-1.amazonaws.com https://n1-prod-user-data-au.s3.ap-southeast-2.amazonaws.com https://storage.googleapis.com/n1-staging-user-data/ https://storage.googleapis.com/n1-staging-user-data-eu/ https://storage.googleapis.com/n1-staging-user-data-uk/ https://storage.googleapis.com/n1-staging-user-data-sg/ https://storage.googleapis.com/n1-staging-user-data-in/ https://storage.googleapis.com/n1-staging-user-data-au/; frame-src 'self' blob: https://n1-prod-user-data.s3.amazonaws.com https://n1-prod-user-data.s3.us-east-2.amazonaws.com https://n1-prod-user-data-eu.s3.eu-central-1.amazonaws.com https://n1-prod-user-data-uk.s3.eu-west-2.amazonaws.com https://n1-prod-user-data-sg.s3.ap-southeast-1.amazonaws.com https://n1-prod-user-data-in.s3.ap-south-1.amazonaws.com https://n1-prod-user-data-au.s3.ap-southeast-2.amazonaws.com https://n1-prod-kyc-documents.s3.amazonaws.com https://n1-prod-kyc-documents.s3.us-east-2.amazonaws.com https://js.stripe.com https://storage.googleapis.com/n1-staging-user-data/ https://storage.googleapis.com/n1-staging-user-data-eu/ https://storage.googleapis.com/n1-staging-user-data-uk/ https://storage.googleapis.com/n1-staging-user-data-sg/ https://storage.googleapis.com/n1-staging-user-data-in/ https://storage.googleapis.com/n1-staging-user-data-au/ https://storage.googleapis.com/n1-staging-kyc-documents/; img-src 'self' data: blob: https://*.n1.care https://images.openai.com https://n1-prod-user-data.s3.amazonaws.com https://n1-prod-user-data.s3.us-east-2.amazonaws.com https://n1-prod-user-data-eu.s3.eu-central-1.amazonaws.com https://n1-prod-user-data-uk.s3.eu-west-2.amazonaws.com https://n1-prod-user-data-sg.s3.ap-southeast-1.amazonaws.com https://n1-prod-user-data-in.s3.ap-south-1.amazonaws.com https://n1-prod-user-data-au.s3.ap-southeast-2.amazonaws.com https://n1-prod-kyc-documents.s3.amazonaws.com https://n1-prod-kyc-documents.s3.us-east-2.amazonaws.com https://storage.googleapis.com/n1-staging-user-data/ https://storage.googleapis.com/n1-staging-user-data-eu/ https://storage.googleapis.com/n1-staging-user-data-uk/ https://storage.googleapis.com/n1-staging-user-data-sg/ https://storage.googleapis.com/n1-staging-user-data-in/ https://storage.googleapis.com/n1-staging-user-data-au/ https://storage.googleapis.com/n1-staging-kyc-documents/; media-src 'self' blob: https://n1-prod-user-data.s3.amazonaws.com https://n1-prod-user-data.s3.us-east-2.amazonaws.com https://n1-prod-user-data-eu.s3.eu-central-1.amazonaws.com https://n1-prod-user-data-uk.s3.eu-west-2.amazonaws.com https://n1-prod-user-data-sg.s3.ap-southeast-1.amazonaws.com https://n1-prod-user-data-in.s3.ap-south-1.amazonaws.com https://n1-prod-user-data-au.s3.ap-southeast-2.amazonaws.com https://storage.googleapis.com/n1-staging-user-data/ https://storage.googleapis.com/n1-staging-user-data-eu/ https://storage.googleapis.com/n1-staging-user-data-uk/ https://storage.googleapis.com/n1-staging-user-data-sg/ https://storage.googleapis.com/n1-staging-user-data-in/ https://storage.googleapis.com/n1-staging-user-data-au/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.n1.care https://accounts.google.com;" />
+    <title>twin.com.ai</title>
+    <!-- Runtime configuration loaded from ConfigMap in production -->
+    <script src="/twin-example/app/config.js"></script><script src="/twin-example/app/static-mock.js"></script>
+    <script type="module" crossorigin src="/twin-example/app/assets/app-Belzl-Bt.js"></script>
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/rolldown-runtime--VnrjFmI.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/forms-rEx2nN1U.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/query-D7aGVYao.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/ui-DsASsNB-.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/vendor-BquUhyhF.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/icons-BBoaYu7Q.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/dist-DaBRCkYM.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/bundle-mjs-CChm9WR6.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/date-fns-C9Dk9-zU.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/preload-helper-Cc5GlL7C.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/i18n-BU6gjQKL.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/config-CLI14XbQ.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/dates-Dv1fFfAG.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/utils-TkN1d7GG.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/button-B4dey3XY.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/constants-DWY1_hRA.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/client-kPsb23J3.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/middleware-CFgCoG4J.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/types-Bv7wQC20.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/transforms-dltW6Idy.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/brandHead-DS1GyuFA.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/reportBrand-6Y2hN8wH.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/queryKeys-CeZi3_uN.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/onboardingStore-DHeTFWS2.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useRole-DIaPxKHs.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useQuotaStatus-CnpRZHoy.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/patientStore-BOTHcJwy.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/websocket-kzjl84At.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/ory-B_fqO2gc.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/kratosClient-CuvXoPPU.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useTranslation-DKDJA8K1.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/validation-CgD2c8o6.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/medical-records-C5Wu26UT.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/biomarkers-BmY7RFuE.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/endpoints-C_JKjB5F.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useScopedPatient-DkjZdbtv.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/listPages-CHoDcNuv.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useDebounce-C0fvMRz4.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useBiomarkers-0XkMhLhi.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/browser-CgSTMP5-.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/otel-api-DJftfNSR.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/phi-scrubber-C6BIu0z2.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/error-reporter-Dq-jiYce.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/mood-logs-C7I_YGXZ.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useMoodLogs-vrAGeN3o.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useAuiState-taCmXNtI.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/chatActivity-BNeIQtuN.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/telemetry-7s6uVnai.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/protocol-DUIFB4LG.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/procedures-DMYUU359.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/lifestyle-events-CGJPgS_X.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useLifestyleEvents-C_Jw311T.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/attachments-D35bayCe.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/chat-files-D8OsZD9k.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/uploadPolicy-fiurgPgO.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/chatRuntime-CBVKCnXJ.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/alert-dialog-Bd4_G4hi.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/spec-9eS1keeY.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/deckPictures-Bly_1Au4.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/Trans-DhQ4Tjp5.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/autoFill-B7XAXLJ7.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/label-DFVKF6f4.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/select-EXui67km.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/lazyWithRetry-VTgAt0jq.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/profile-C7EXt08q.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/reportPreferences-BM1CYS-Z.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/useSettings-LaE73wYR.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/rangeEditorStore-CN1VKc_n.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/axios-kfwO6YwM.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/chatTransport-B9J2GkJR.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/hostBrand-onaYychA.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/kratosFlow-BmZPDj3J.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/uploadLink-2PzebG2p.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/uploadSurface-CCppZeup.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/lib-C0MyAxtk.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/lib-iR_gHuRH.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/socialLoginAvailability-C_mtDnUa.js">
+    <link rel="modulepreload" crossorigin href="/twin-example/app/assets/referral-CS8Y7Tsy.js">
+    <link rel="stylesheet" crossorigin href="/twin-example/app/assets/report-frame.css">
+  <style>section[aria-labelledby="sidebar-recents"],section[aria-labelledby="sidebar-pinned"]{display:none!important}[data-testid=chat-page]:has(> section[aria-label="Slides"]) > :is(div:has([data-testid=chat-thread]), [aria-label="Resize chat and slides"]), [data-testid=chat-page] section[aria-label="Slides"] button[aria-label="Show chat"]{display:none!important}[data-testid=data-type-list] > :has([data-testid=data-type-stool]),[data-testid=data-type-stool],a[href="/twin-example/app/stool"]{display:none!important}.fit .chart [role=radiogroup],.fit .chart .recharts-cartesian-grid-vertical{display:none!important}.fit .chart>div:first-child,.fit .chart>figure:first-child{border:0!important;box-shadow:none!important;background:transparent!important;padding:2px!important}.fit .chart .recharts-cartesian-grid-horizontal line{stroke-dasharray:0;opacity:.45}.fit .chart svg circle{r:2.4px;stroke-width:0}.fit .chart .max-w-lg{max-width:none!important}.fit .chart button.rounded-full[class~="size-2.5"]{width:6px!important;height:6px!important;box-shadow:none!important;--tw-ring-shadow:0 0 transparent!important}.fit .chart button.rounded-full[class~="size-2"]{width:5px!important;height:5px!important;opacity:.6!important}.fit .chart .recharts-line-dots circle{r:2.2px;stroke-width:0}.fit .chart .recharts-line-dots circle:last-child{r:4.5px;stroke-width:2px}.fit .chart .recharts-line-curve{stroke-width:2.25px}</style><script type="application/json" id="n1-host-brand">{"name":"twin.com.ai","logo_url":"/twin-example/app/twin-logo.svg"}</script></head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>n1.care — AI-Powered Clinical Health Intelligence</h1>
+      <p>n1.care helps clinicians upload medical records, extract structured data, and generate AI-powered health reports for their patients.</p>
+      <p>Please enable JavaScript to use this application.</p>
+    </noscript>
+  </body>
+</html>

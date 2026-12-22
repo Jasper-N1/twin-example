@@ -1,0 +1,1 @@
+function e(e){let t=new Map;for(let n of e)for(let e of n.entry_ids)t.set(e,n);return t}function t(e,t,n){return n?.get(e.id)?.id??t??e.id}export{e as n,t};

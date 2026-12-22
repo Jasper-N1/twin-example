@@ -1,0 +1,1 @@
+import{a as e,t}from"./ory-B_fqO2gc.js";import{t as n}from"./config-CLI14XbQ.js";var r=new t(new e({basePath:n.AUTH_URL.replace(/\/+$/,``),credentials:`include`,headers:{Accept:`application/json`},fetchApi:(e,t)=>fetch(e,{...t,signal:AbortSignal.any([t?.signal,AbortSignal.timeout(1e4)].filter(e=>e!=null))})}));export{r as t};

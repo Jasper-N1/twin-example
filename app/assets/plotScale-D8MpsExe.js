@@ -1,0 +1,1 @@
+function e({timestamps:e,domainMin:t,domainMax:n,width:r,height:i,pad:a}){let o=e.length,s=o>0?Math.min(...e):NaN,c=o>0?Math.max(...e)-s:NaN,l=o>0&&e.every(Number.isFinite)&&c>0,u=Math.max(1,o-1),d=t=>l?(e[t]-s)/c:t/u,f=n-t||1;return{min:t,max:n,timed:l,t:d,x:e=>a+d(e)*(r-a*2),y:e=>i-a-(e-t)/f*(i-a*2)}}export{e as t};

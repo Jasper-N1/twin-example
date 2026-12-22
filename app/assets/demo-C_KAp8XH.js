@@ -1,0 +1,1 @@
+var e={"DemoReadOnlyBanner.demoModeIsReadOnlyYou":`Le mode démo est en lecture seule. Vous pouvez explorer les données existantes, mais les modifications sont désactivées.`};export{e as default};

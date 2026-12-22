@@ -1,0 +1,8 @@
+import{t as e}from"./markerView-DckyhHEo.js";var t=e=>`| ${e.map(e=>e.replace(/\s*\n\s*/g,` `).replace(/\|/g,`\\|`)).join(` | `)} |`;function n(e,n){switch(e.kind){case`heading`:return`### ${e.text}`;case`paragraph`:return(e.lead?`**${e.lead}** ${e.text}`:e.text)+(e.markerId?n({markerId:e.markerId}):``);case`list`:return e.items.map((t,n)=>`${e.ordered?`${n+1}.`:`-`} ${[t.lead&&`**${t.lead}**`,t.text].filter(Boolean).join(` `)}`).join(`
+`);case`table`:return[t(e.columns),t(e.columns.map(()=>`---`)),...e.rows.map((r,i)=>t(r)+n(e.evidence?.[i]))].join(`
+`);case`note`:return`> ${[e.label&&`**${e.label}**`,e.text].filter(Boolean).join(` `)}`}}function r(t){let{asOf:r,entities:i}=t.context,a=[],o=new Set,s=t=>{if(!t)return``;if(`steps`in t)return a.push({kind:`timeline`,steps:t.steps}),` [[V${a.length}]] (timeline, ${t.steps.length} milestones)`;let n=i.get(t.markerId);if(!r||!n||o.has(n.id))return``;let s=n.readings.filter(e=>e.id&&e.date&&e.date.slice(0,10)<=r&&!e.flagged);return e(s).length<2?``:(o.add(n.id),a.push({kind:`trend`,marker:n.id,until:r}),` [[V${a.length}]] (lab trend, ${n.name})`)},c=e=>n(e,s);return{report:[`# ${t.title}`,[t.eyebrow,...t.metadata.map(({label:e,value:t})=>`${e}: ${t}`),`Brand: ${t.brand.name}`,`Accent: ${t.accent}`,r&&`Charts until: ${r}`].filter(Boolean).join(`
+`),t.patientNotice&&[`Notice: ${t.patientNotice.lead}`,...t.patientNotice.lines.map(e=>`- ${e}`)].join(`
+`),...t.preamble.map(c),...t.sections.flatMap(e=>[`## ${e.title}`,e.subtitle,...e.blocks.map(c)]),[`Closing note: ${t.footer.slug}`,...t.footer.paragraphs].join(`
+`)].filter(Boolean).join(`
+
+`),design:{visuals:a}}}export{r as reportText};

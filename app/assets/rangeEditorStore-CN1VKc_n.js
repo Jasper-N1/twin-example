@@ -1,0 +1,1 @@
+import{U as e}from"./client-kPsb23J3.js";var t=e()(e=>({dirty:!1,setDirty:t=>e({dirty:t})}));export{t};

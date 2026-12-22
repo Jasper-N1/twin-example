@@ -1,0 +1,2 @@
+var e={"WhitelabelUnderDevelopmentPage.backToSignIn":`Terug naar aanmelden`,"WhitelabelUnderDevelopmentPage.comingSoon":`Binnenkort beschikbaar`,"WhitelabelUnderDevelopmentPage.thisPageIsUnderDevelopment":`Deze pagina is in ontwikkeling`,"WhitelabelUnderDevelopmentPage.whiteLabeledLabAccountsArenT":`Whitelabelaccounts voor laboratoria zijn nog niet beschikbaar — we bouwen hier nog aan.
+          Intussen kunt u zich aanmelden of een gewoon account aanmaken.`};export{e as default};

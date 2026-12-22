@@ -1,0 +1,1 @@
+var e={"DemoReadOnlyBanner.demoModeIsReadOnlyYou":`데모 모드는 읽기 전용입니다. 기존 데이터는 볼 수 있지만 변경은 할 수 없습니다.`};export{e as default};

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Jean-Yves, in data · twin.com.ai example (internal)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="site-menu.css?v=10">
+<style>
+  :root { --bg: #F3F2E9; --ink: #1C1B17; --blue: #0096D6; --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body.examples-page { margin: 0; overflow: hidden; }
+  .app-frame { display: block; width: 100%; height: calc(100dvh - var(--bar)); border: 0; background: #F7FAFB; }
+  .examples-tour-button { position: fixed; right: 20px; bottom: 20px; z-index: 30; height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
+    background: #006E9C; color: #fff; font: 500 14px var(--sans); box-shadow: 0 6px 16px rgb(15 23 42 / .18); cursor: pointer; }
+  .examples-tour-button:hover { background: #005a80; }
+  .examples-tour-button:focus-visible { outline: 2px solid #0096D6; outline-offset: 2px; }
+  .examples-tour-button[hidden] { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .lock { position: fixed; inset: var(--bar) 0 0 0; z-index: 50; display: grid; place-items: center; background: var(--bg); padding: 24px; }
+  .lock[hidden] { display: none; }
+  .lock-card { width: min(380px, 100%); background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 1px 2px rgb(28 27 23 / .06), 0 8px 24px -12px rgb(28 27 23 / .18); }
+  .lock-card h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .lock-card p { margin: 0 0 18px; color: #55534a; font-size: 15px; line-height: 1.5; }
+  .lock-card label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .lock-card input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px; border: 1px solid #d6d3c8; border-radius: 10px; font: 15px var(--sans); }
+  .lock-card input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .lock-card .lock-error { margin: 10px 0 0; color: #b42318; font-size: 14px; }
+  .lock-card button { margin-top: 16px; width: 100%; height: 42px; border: 0; border-radius: 999px; background: #006E9C; color: #fff; font: 500 15px var(--sans); cursor: pointer; }
+  .lock-card button:disabled { opacity: .6; cursor: wait; }
+</style>
+</head>
+<body class="examples-page">
+
+<nav class="bar" aria-label="Main navigation">
+  <a class="logo" href="https://twin.com.ai/" aria-label="twin.com.ai home"><span class="lw">twin<span class="c">.com.ai</span></span></a>
+  <button class="primary-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">Menu</button>
+  <ul class="primary-links" id="primary-menu">
+    <li><a href="https://twin.com.ai/product">Product</a></li>
+    <li><a href="./" aria-current="page">Examples</a></li>
+    <li><a href="https://twin.com.ai/pricing">Pricing</a></li>
+    <li><a href="https://twin.com.ai/about">About</a></li>
+    <li><a href="https://twin.com.ai/privacy">Privacy</a></li>
+  </ul>
+  <a class="sign" href="https://app.twin.com.ai"><span class="l">Build my free twin</span><span class="s">Build my twin</span> <span aria-hidden="true">→</span></a>
+</nav>
+
+<!-- The real app, running on a recorded copy of Jasper's data (see tools/app/). -->
+<h1 class="sr-only">Jean-Yves's twin in the twin.com.ai app</h1>
+<script>/* This copy holds Jean-Yves's twin only (see tools/app/static-mock.js: twin.only). */try{sessionStorage.setItem("twin.who","jy");sessionStorage.setItem("twin.only","jy")}catch(e){}window.TWIN_DEEP="";</script>
+<script>/* A first visit starts the tour, which plays a first upload: the app loads as a new account (see examples-tour.js). */try{if(!window.TWIN_DEEP&&localStorage.getItem("twin.examplesTour.v8.seen.jy")!=="1")sessionStorage.setItem("twin.demo","1")}catch(e){}</script>
+<template id="app-frame-t"><iframe class="app-frame" data-src="app/library/records" title="Jean-Yves's twin in the twin.com.ai app"></iframe></template>
+
+<script src="site-menu.js?v=8" defer></script>
+<div class="lock" id="lock"><form class="lock-card" id="lock-form">
+  <h1>Jean-Yves's twin</h1>
+  <p>This example is private. Enter the password to open it.</p>
+  <label for="lock-pw">Password</label>
+  <input id="lock-pw" type="password" autocomplete="current-password" required>
+  <p class="lock-error" id="lock-error" role="alert" hidden></p>
+  <button type="submit" id="lock-go">Open</button>
+</form></div>
+<script>
+(() => {
+  const form = document.getElementById('lock-form'), lock = document.getElementById('lock');
+  const errorBox = document.getElementById('lock-error'), go = document.getElementById('lock-go');
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const at = (p) => new URL(p, document.baseURI);
+  const sw = navigator.serviceWorker;
+  async function controlled() {
+    await sw.register('unlock-sw.js'); await sw.ready;
+    if (!sw.controller) await new Promise((r) => sw.addEventListener('controllerchange', r, { once: true }));
+  }
+  // The two texts static-mock.js reads synchronously: the data index and the user record.
+  async function handOver() {
+    const indexUrl = at('app/mock-jy/index.json');
+    const res = await fetch(indexUrl); if (!res.ok) return false;
+    const indexText = await res.text(), index = JSON.parse(indexText);
+    const userKey = Object.keys(index.exact).find((k) => /^http GET api\.n1\.care\/users\/[0-9a-f-]{36}\?$/.test(k));
+    const userUrl = at(`app/mock-jy/r/${index.exact[userKey].f}.json`);
+    const userText = await (await fetch(userUrl)).text();
+    sessionStorage.setItem('twin.plain:' + indexUrl.pathname, indexText);
+    sessionStorage.setItem('twin.plain:' + userUrl.pathname, userText);
+    return true;
+  }
+  async function open() {
+    lock.hidden = true;
+    const t = document.getElementById('app-frame-t'), frame = t.content.firstElementChild.cloneNode();
+    frame.src = frame.dataset.src; t.replaceWith(frame);
+    // A hard reload skips service workers, also for this frame: then reload once, normally.
+    frame.addEventListener('load', () => {
+      let w = null; try { w = frame.contentWindow.navigator.serviceWorker; } catch { /* not ours */ }
+      if (w && !w.controller && sessionStorage.getItem('twin.lock.retry') !== '1') { sessionStorage.setItem('twin.lock.retry', '1'); location.reload(); }
+      else sessionStorage.removeItem('twin.lock.retry');
+    }, { once: true });
+    const s = document.createElement('script'); s.src = 'app/mock-jy/examples-tour.js'; document.body.append(s);
+  }
+  async function start() {
+    if (!sw) { errorBox.textContent = 'This browser cannot open the example. Use a recent Chrome, Edge, Firefox or Safari.'; errorBox.hidden = false; return; }
+    try { await controlled(); if (await handOver()) return open(); } catch { /* still locked */ }
+    lock.hidden = false; document.getElementById('lock-pw').focus();
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); go.disabled = true; errorBox.hidden = true;
+    try {
+      const L = await (await fetch('lock.json', { cache: 'no-store' })).json();
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(document.getElementById('lock-pw').value), 'PBKDF2', false, ['deriveBits']);
+      const raw = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(L.salt), iterations: L.iterations }, base, 256);
+      const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+      const check = bytes(L.check);
+      await crypto.subtle.decrypt({ name: 'AES-GCM', iv: check.slice(0, 12) }, k, check.slice(12));   // fails on a wrong password
+      await controlled();
+      await new Promise((r) => { sw.addEventListener('message', (m) => m.data?.type === 'twin-key-saved' && r(), { once: true }); sw.controller.postMessage({ type: 'twin-key', raw }); });
+      if (!await handOver()) throw new Error('hand-over');
+      open();
+    } catch {
+      errorBox.textContent = 'That password is not correct. Try again.'; errorBox.hidden = false;
+    } finally { go.disabled = false; }
+  });
+  start();
+})();
+</script>
+</body>
+</html>

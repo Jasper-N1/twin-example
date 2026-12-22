@@ -1,0 +1,1 @@
+import{l as e}from"./i18n-BU6gjQKL.js";var t=t=>e.t(`medical-records:uploadSurface.${t}`);export{t};
