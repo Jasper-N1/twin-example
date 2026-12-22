@@ -9,14 +9,17 @@ const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/jav
   glb: 'model/gltf-binary', gltf: 'model/gltf+json', webmanifest: 'application/manifest+json' };
 const KEY_URL = new URL('__twin_key', self.registration.scope).href;
 let key = null;
+async function forget() { key = null; await caches.delete('twin-lock'); }
 async function getKey() {
   if (key) return key;
   const saved = await (await caches.open('twin-lock')).match(KEY_URL);
   if (!saved) return null;
-  const { raw, at } = await saved.json();
-  if (Date.now() - at > DAYS * 864e5) { await caches.delete('twin-lock'); return null; }
-  key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
-  return key;
+  try {   // a key from an older copy of this worker, or an old one: ask for the password again
+    const { raw, at } = await saved.json();
+    if (!(Date.now() - at <= DAYS * 864e5)) throw new Error('expired');
+    key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+    return key;
+  } catch { await forget(); return null; }
 }
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -32,18 +35,20 @@ async function decrypt(res, k) {
   const box = new Uint8Array(await res.arrayBuffer());
   return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.slice(0, 12) }, k, box.slice(12)));
 }
+const locked = (request, rel, search) => {
+  if (rel === '' || rel === 'index.html') return fetch(request);   // the password page
+  return request.mode === 'navigate' ? Response.redirect(`${SCOPE}?to=${encodeURIComponent(rel + search)}`, 302) : new Response('Locked', { status: 403 });
+};
 async function serve(request, rel, search) {
   const k = await getKey();
-  if (!k) {
-    if (rel === '' || rel === 'index.html') return fetch(request);   // the password page
-    return request.mode === 'navigate' ? Response.redirect(`${SCOPE}?to=${encodeURIComponent(rel + search)}`, 302) : new Response('Locked', { status: 403 });
-  }
+  if (!k) return locked(request, rel, search);
   const tries = rel === '' || rel.endsWith('/') ? [rel + 'index.html'] : /\.[a-z0-9]+$/i.test(rel.split('/').pop()) ? [rel] : [rel + '.html', rel + '/index.html'];
   for (const t of tries) {
     const res = await fetch(SCOPE + 'site/' + t);
     if (!res.ok) continue;
     if (t === rel + '/index.html') return Response.redirect(SCOPE + rel + '/' + search, 301);   // relative links need the slash
-    const plain = await decrypt(res, k);
+    let plain;
+    try { plain = await decrypt(res, k); } catch { await forget(); return locked(request, rel, search); }   // the password has changed since
     const type = TYPES[t.split('.').pop().toLowerCase()] || 'application/octet-stream';
     const range = /bytes=(\d*)-(\d*)/.exec(request.headers.get('Range') || '');
     if (!range) return new Response(plain, { headers: { 'Content-Type': type, 'Content-Length': plain.length } });
@@ -61,5 +66,5 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(SCOPE)) return;
   const rel = decodeURIComponent(url.pathname.slice(SCOPE.length));
   if (OPEN.has(rel) || rel.startsWith('site/')) return;
-  e.respondWith(serve(e.request, rel, url.search));
+  e.respondWith(serve(e.request, rel, url.search).catch(() => fetch(e.request)));   // never break the page
 });
