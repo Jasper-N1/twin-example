@@ -1,1 +1,0 @@
-import{n as e}from"./vendor-BquUhyhF.js";import{n as t}from"./useQuotaStatus-CnpRZHoy.js";import{n}from"./useRole-DIaPxKHs.js";import{ui as r}from"./app-Belzl-Bt.js";var i=e();function a(){let e=(0,i.c)(2),a=n(),o=r(),s=!a&&o,c;e[0]===s?c=e[1]:(c={enabled:s},e[0]=s,e[1]=c);let{data:l}=t(c);return!a&&l?.whitelabel_entitled===!0}export{a as t};

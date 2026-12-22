@@ -1,1 +1,0 @@
-function e(e){return e?/[Zz]$/.test(e)||/[+-]\d{2}:\d{2}$/.test(e)||/^\d{4}-\d{2}-\d{2}$/.test(e)?new Date(e):new Date(e+`Z`):new Date(0)}function t(e){if(!e)return null;let t=e.match(/^(\d{4})-(\d{2})-(\d{2})/);if(!t)return null;let n=new Date(+t[1],t[2]-1,+t[3]);return isNaN(n.getTime())?null:n}export{t as n,e as t};

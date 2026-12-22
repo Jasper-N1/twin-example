@@ -1,2 +1,0 @@
-var e={"WhitelabelUnderDevelopmentPage.backToSignIn":`Volver al inicio de sesión`,"WhitelabelUnderDevelopmentPage.comingSoon":`Próximamente`,"WhitelabelUnderDevelopmentPage.thisPageIsUnderDevelopment":`Esta página está en desarrollo`,"WhitelabelUnderDevelopmentPage.whiteLabeledLabAccountsArenT":`Las cuentas de laboratorio de marca blanca todavía no están disponibles: seguimos desarrollándolas.
-          Mientras tanto, puede iniciar sesión o crear una cuenta normal.`};export{e as default};

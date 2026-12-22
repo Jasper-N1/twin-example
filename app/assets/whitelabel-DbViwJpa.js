@@ -1,2 +1,0 @@
-var e={"WhitelabelUnderDevelopmentPage.backToSignIn":`返回登录`,"WhitelabelUnderDevelopmentPage.comingSoon":`敬请期待`,"WhitelabelUnderDevelopmentPage.thisPageIsUnderDevelopment":`此页面正在开发中`,"WhitelabelUnderDevelopmentPage.whiteLabeledLabAccountsArenT":`白标实验室账户尚未推出——我们仍在开发中。
-          在此期间，您可以登录或创建普通账户。`};export{e as default};

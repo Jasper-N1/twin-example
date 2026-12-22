@@ -1,1 +1,0 @@
-import{n as e,o as t}from"./vendor-BquUhyhF.js";import{t as n}from"./OnboardingShell-Bokojemw.js";import{f as r}from"./query-D7aGVYao.js";var i=e(),a=r();function o(){let e=(0,i.c)(1),r;return e[0]===Symbol.for(`react.memo_cache_sentinel`)?(r=(0,a.jsx)(n,{contentClassName:`max-w-md`,children:(0,a.jsx)(t,{})}),e[0]=r):r=e[0],r}export{o as OnboardingLayout};

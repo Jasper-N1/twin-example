@@ -1,2 +1,0 @@
-var e={"WhitelabelUnderDevelopmentPage.backToSignIn":`Back to sign in`,"WhitelabelUnderDevelopmentPage.comingSoon":`Coming soon`,"WhitelabelUnderDevelopmentPage.thisPageIsUnderDevelopment":`This page is under development`,"WhitelabelUnderDevelopmentPage.whiteLabeledLabAccountsArenT":`White-labeled lab accounts aren't available just yet — we're still building this experience.
-          In the meantime, you can sign in or create a regular account.`};export{e as default};

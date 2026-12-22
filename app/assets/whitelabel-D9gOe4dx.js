@@ -1,2 +1,0 @@
-var e={"WhitelabelUnderDevelopmentPage.backToSignIn":`로그인으로 돌아가기`,"WhitelabelUnderDevelopmentPage.comingSoon":`준비 중`,"WhitelabelUnderDevelopmentPage.thisPageIsUnderDevelopment":`개발 중인 페이지입니다`,"WhitelabelUnderDevelopmentPage.whiteLabeledLabAccountsArenT":`화이트라벨 검사기관 계정은 아직 제공되지 않습니다 — 현재 준비 중입니다.
-          그때까지는 로그인하시거나 일반 계정을 만들어 이용해 주세요.`};export{e as default};

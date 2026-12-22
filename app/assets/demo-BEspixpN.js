@@ -1,1 +1,0 @@
-var e={"DemoReadOnlyBanner.demoModeIsReadOnlyYou":`Demomodus is alleen-lezen. U kunt bestaande gegevens bekijken, maar wijzigen is uitgeschakeld.`};export{e as default};

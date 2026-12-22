@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>twin.com.ai · private preview</title>
+<link rel="icon" href="/twin-example/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #F3F2E9; --ink: #1C1B17; --blue: #0096D6; --sans: "Helvetica Neue", Arial, sans-serif; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  main { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  form { width: min(380px, 100%); background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 1px 2px rgb(28 27 23 / .06), 0 8px 24px -12px rgb(28 27 23 / .18); }
+  form[hidden] { display: none; }
+  .logo { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 18px; } .logo span { color: var(--blue); }
+  h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  p { margin: 0 0 18px; color: #55534a; font-size: 15px; line-height: 1.5; }
+  label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px; border: 1px solid #d6d3c8; border-radius: 10px; font: 15px var(--sans); }
+  input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .error { margin: 10px 0 0; color: #b42318; font-size: 14px; }
+  button { margin-top: 16px; width: 100%; height: 42px; border: 0; border-radius: 999px; background: #006E9C; color: #fff; font: 500 15px var(--sans); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+</style>
+</head>
+<body>
+<main>
+<form id="form" hidden>
+  <div class="logo">twin<span>.com.ai</span></div>
+  <h1>Private preview</h1>
+  <p>This site is private. Enter the password to open it.</p>
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <p class="error" id="error" role="alert" hidden></p>
+  <button type="submit" id="go">Open</button>
+</form>
+</main>
+<script>
+(async () => {
+  const SCOPE = '/twin-example/', sw = navigator.serviceWorker;
+  const form = document.getElementById('form'), errorBox = document.getElementById('error'), go = document.getElementById('go');
+  const fail = (text) => { errorBox.textContent = text; errorBox.hidden = false; };
+  // Where to go after the password: ?to=..., or the address that brought the visitor here (404).
+  const here = location.pathname.startsWith(SCOPE) ? location.pathname.slice(SCOPE.length) : '';
+  let to = new URLSearchParams(location.search).get('to') || (here && here !== 'index.html' ? here + location.search + location.hash : '');
+  if (/^[a-z]+:|^\/\//i.test(to)) to = '';
+  const enter = () => location.replace(SCOPE + to);
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const ask = (worker, msg, answer) => new Promise((r) => { const h = (m) => { if (m.data?.type === answer) { sw.removeEventListener('message', h); r(m.data); } }; sw.addEventListener('message', h); worker.postMessage(msg); });
+  if (!sw) { form.hidden = false; fail('This browser cannot open the site. Use a recent Chrome, Edge, Firefox or Safari.'); return; }
+  const reg = await sw.register(SCOPE + 'unlock-sw.js', { scope: SCOPE }); await sw.ready;
+  const worker = () => reg.active;
+  // A browser that has the key: open the page (this page shows when the service worker was skipped, as on a hard reload).
+  if ((await ask(worker(), { type: 'twin-has-key' }, 'twin-has-key')).has && sessionStorage.getItem('twin.lock.tried') !== to) {
+    sessionStorage.setItem('twin.lock.tried', to); enter(); return;
+  }
+  form.hidden = false; document.getElementById('pw').focus();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); go.disabled = true; errorBox.hidden = true;
+    let raw;
+    try {
+      const L = await (await fetch(SCOPE + 'lock.json', { cache: 'no-store' })).json();
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(document.getElementById('pw').value), 'PBKDF2', false, ['deriveBits']);
+      raw = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(L.salt), iterations: L.iterations }, base, 256);
+      const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+      const check = bytes(L.check);
+      await crypto.subtle.decrypt({ name: 'AES-GCM', iv: check.slice(0, 12) }, k, check.slice(12));   // fails on a wrong password
+    } catch { fail('That password is not correct. Try again.'); go.disabled = false; return; }
+    try { await ask(worker(), { type: 'twin-key', raw }, 'twin-key-saved'); } catch { fail('The site could not open. Reload the page and try again.'); go.disabled = false; return; }
+    sessionStorage.removeItem('twin.lock.tried'); enter();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,1 +1,0 @@
-import{I as e,P as t}from"./client-kPsb23J3.js";async function n(n,r,i){if(r.firstName===(n?.first_name??``)&&r.lastName===(n?.last_name??``)&&!i)return;let a={first_name:r.firstName,last_name:r.lastName,...i?{country:r.country}:{}};await e.updateProfile(a),t(a)}export{n as t};

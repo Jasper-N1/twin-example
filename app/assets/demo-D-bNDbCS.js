@@ -1,1 +1,0 @@
-var e={"DemoReadOnlyBanner.demoModeIsReadOnlyYou":`Der Demomodus ist schreibgeschützt. Sie können vorhandene Daten ansehen, Änderungen sind jedoch deaktiviert.`};export{e as default};

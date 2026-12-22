@@ -1,1 +1,0 @@
-var e={"DemoReadOnlyBanner.demoModeIsReadOnlyYou":`Demo mode is read-only. You can explore existing data, but changes are disabled.`};export{e as default};
